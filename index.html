@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上海与北京公园地图</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script>
+var __scode = (function(){
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var v = p.get('scode') || localStorage.getItem('amap_scode');
+    if (v) {
+      localStorage.setItem('amap_scode', v);
+      window._AMapSecurityConfig = { securityJsCode: v };
+    }
+    return v || '';
+  } catch (e) {
+    return '';
+  }
+})();
+</script>
+<script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=dc924ee6c2121be76c99d23220fe1cce&plugin=AMap.AutoComplete,AMap.Driving,AMap.Walking,AMap.Transfer"></script>
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+<div class="sidebar">
+  <div class="header">
+    <div class="title">公园地图</div>
+    <select id="citySelect" class="city-select">
+      <option value="全部">全部</option>
+      <option value="上海">上海</option>
+      <option value="北京">北京</option>
+    </select>
+  </div>
+  <div class="controls">
+    <div class="seg">
+      <button class="active" data-mode="all">全部公园</button>
+      <button data-mode="hot">热门公园</button>
+      <button data-mode="area">按区域</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="section" id="legendSection" style="display:none">
+      <div style="font-weight:600;margin-bottom:8px">区域图例</div>
+      <div id="legend" class="legend"></div>
+    </div>
+    <div class="section">
+      <div id="rankTitle" style="font-weight:600;margin-bottom:8px">全部公园列表（上海）</div>
+      <ul id="rankList" class="rank"></ul>
+    </div>
+  </div>
+  <div class="footer">点击排行榜或标记查看详情</div>
+</div>
+<div class="resizer" id="resizer"></div>
+<div class="map-wrap">
+  <div class="search-container">
+    <div class="search-box">
+      <input type="text" id="parkSearch" placeholder="搜索公园名称..." />
+      <button id="searchBtn" type="button">搜索</button>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="route-planning-container">
+      <div class="route-header">
+        <h3>路线规划</h3>
+        <button class="toggle-btn">▼</button>
+      </div>
+      <div class="route-content">
+        <div class="route-input-group">
+          <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <input type="text" id="startPoint" placeholder="起点（点击地图或输入地址）" style="flex: 1;" />
+            <button id="myLocationBtn" type="button">我的位置</button>
+          </div>
+          <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <input type="text" id="endPoint" placeholder="终点（点击地图或输入地址）" style="flex: 1;" />
+            <button id="planRouteBtn" type="button">开始规划</button>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <select id="routeMode" style="flex: 1;">
+              <option value="driving">驾车</option>
+              <option value="walking">步行</option>
+              <option value="transit">公交</option>
+            </select>
+            <button id="clearRouteBtn" type="button">清除路线</button>
+          </div>
+        </div>
+        <div id="route-details" style="padding: 10px;"></div>
+      </div>
+    </div>
+  </div>
+  <div id="map"></div>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/shanghai_parks_data.js" charset="utf-8"></script>
+<script src="js/beijing_parks_data.js" charset="utf-8"></script>
+
+<script src="js/map-utils.js"></script>
+<script src="js/route-planning.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
